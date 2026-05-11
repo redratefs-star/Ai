@@ -1,0 +1,132 @@
+<html>
+
+<head>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+background:#0f172a;
+font-family:sans-serif;
+color:white;
+margin:0;
+padding:10px;
+}
+
+h1{
+font-size:8vw;
+text-align:center;
+color:#38bdf8;
+}
+
+#chat{
+background:#1e293b;
+padding:15px;
+border-radius:20px;
+height:65vh;
+overflow:auto;
+margin-bottom:15px;
+font-size:5vw;
+}
+
+input{
+width:60%;
+padding:15px;
+font-size:5vw;
+border-radius:15px;
+border:none;
+}
+
+button{
+padding:15px;
+font-size:5vw;
+border:none;
+border-radius:15px;
+background:#38bdf8;
+color:white;
+}
+
+.userbox{
+background:#22c55e;
+padding:15px;
+border-radius:20px;
+margin:10px;
+text-align:right;
+font-size:5vw;
+}
+
+.aibox{
+background:#38bdf8;
+padding:15px;
+border-radius:20px;
+margin:10px;
+font-size:5vw;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>BIMA AI 🔥</h1>
+
+<div id="chat"></div>
+
+<input id="pesan" placeholder="Tulis pesan">
+
+<button onclick="kirim()">Kirim</button>
+
+<script>
+
+function kirim(){
+
+let teks =
+document.getElementById("pesan").value;
+
+let chat =
+document.getElementById("chat");
+
+chat.innerHTML +=
+`
+<div class="userbox">
+${teks}
+</div>
+`;
+
+let jawaban = [
+
+"Halo Bima 😎",
+"Mode gacor aktif 🔥",
+"AI siap membantu 🤖",
+"Semangat terus 💪"
+
+];
+
+let random =
+jawaban[Math.floor(Math.random()*jawaban.length)];
+
+setTimeout(function(){
+
+chat.innerHTML +=
+`
+<div class="aibox">
+${random}
+</div>
+`;
+
+chat.scrollTop =
+chat.scrollHeight;
+
+},700);
+
+document.getElementById("pesan").value="";
+
+}
+
+</script>
+
+</body>
+</html>
